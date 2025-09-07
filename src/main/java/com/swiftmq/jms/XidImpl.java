@@ -142,9 +142,11 @@ public class XidImpl implements Xid, Serializable {
 
     public String toString() {
         StringBuffer b = new StringBuffer("[XidImpl, branchQualifier=");
+        if (branchQualifier != null)
         b.append(new String(branchQualifier));
         b.append(", formatId=");
         b.append(formatId);
+        if (globalTransactionId != null)
         b.append(", globalTransactionId=");
         b.append(new String(globalTransactionId));
         b.append(", routing=");
